@@ -24,24 +24,28 @@ body{font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;color:var(--sn
 .who span{font-size:.85rem;opacity:.8}
 select,input,textarea{font:inherit;color:var(--ink);background:var(--paper);border:2px solid transparent;border-radius:12px;padding:.55rem .8rem;width:100%}
 .who select{width:auto;border-radius:999px;font-weight:600}
-textarea{font:500 1.3rem/1.3 Caveat,cursive;min-height:150px;resize:vertical}
+textarea{font:500 1.3rem/1.3 Caveat,cursive;min-height:90px;height:110px;resize:none}
 :focus-visible{outline:3px solid var(--aurora);outline-offset:2px}
 .btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:.65rem 1.1rem;cursor:pointer;background:var(--aurora);color:#04231b}
 .btn.pink{background:var(--pink);color:#2a0618}
 .btn.line{background:transparent;color:var(--snow);border:1px solid rgba(238,246,255,.35);font-weight:600;padding:.4rem .8rem;font-size:.85rem}
 #count{font-weight:800;font-size:1.05rem;color:var(--ember);background:rgba(7,21,31,.7);backdrop-filter:blur(10px);padding:.45rem 1rem;border-radius:999px}
-.col{position:fixed;z-index:2;top:0;right:0;bottom:0;width:min(470px,100%);overflow:auto;padding:5rem 1.2rem 2rem}
-.glass{background:rgba(7,21,31,.78);backdrop-filter:blur(14px);border:1px solid rgba(238,246,255,.15);border-radius:20px;padding:1.3rem;margin-bottom:1rem}
+.col{position:fixed;z-index:2;top:0;right:0;bottom:0;width:min(450px,100%);display:flex;flex-direction:column;gap:.7rem;padding:4.6rem 1.2rem 1rem;overflow:hidden}
+#app{display:flex;flex-direction:column;gap:.7rem;min-height:0;flex:1}
+#mail{flex:1;min-height:0;display:flex;flex-direction:column}
+#list{flex:1;min-height:0;overflow:auto;padding-right:.3rem;scrollbar-width:thin;scrollbar-color:rgba(238,246,255,.3) transparent}
+#list::-webkit-scrollbar{width:6px}#list::-webkit-scrollbar-thumb{background:rgba(238,246,255,.3);border-radius:6px}
+.glass{background:rgba(7,21,31,.78);backdrop-filter:blur(14px);border:1px solid rgba(238,246,255,.15);border-radius:18px;padding:1rem}
 h1{font:800 clamp(2rem,5vw,2.8rem)/1 "Bricolage Grotesque",serif;margin:0 0 .5rem;letter-spacing:-.03em}
-h2{font:800 1.3rem/1.2 "Bricolage Grotesque";margin:0 0 .8rem}
-label{display:block;font-weight:600;font-size:.88rem;margin:.9rem 0 .3rem}
+h2{font:800 1.2rem/1.2 "Bricolage Grotesque";margin:0 0 .4rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:.6rem 0 .25rem}
 .muted{opacity:.75;font-size:.88rem;margin:.5rem 0 0}
 .err{color:#ffb3c6;font-weight:600;min-height:1.4em;margin:.6rem 0 0}
-.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
-.tabs{display:flex;gap:.4rem;margin-bottom:1rem}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.7rem}
+.tabs{display:flex;gap:.4rem;margin-bottom:.7rem}
 .tab{font:inherit;font-weight:600;background:transparent;color:var(--snow);border:1px solid rgba(238,246,255,.3);border-radius:999px;padding:.3rem .9rem;cursor:pointer}
 .tab[aria-selected=true]{background:var(--snow);color:var(--sky)}
-.env{width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:0;margin:0 0 .7rem;padding:.9rem 1rem .9rem 3.2rem;border-radius:12px;position:relative;background:linear-gradient(135deg,#ffe8b8,#ffd9a0);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s}
+.env{width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:0;margin:0 0 .5rem;padding:.6rem 1rem .6rem 3.2rem;border-radius:12px;position:relative;background:linear-gradient(135deg,#ffe8b8,#ffd9a0);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s}
 .env:hover{transform:translateY(-3px) rotate(-.6deg)}
 .env::before{content:"💌";position:absolute;left:.9rem;top:50%;transform:translateY(-50%);font-size:1.5rem}
 .env b{display:block}.env small{opacity:.65}
@@ -54,7 +58,7 @@ label{display:block;font-weight:600;font-size:.88rem;margin:.9rem 0 .3rem}
 @keyframes unfold{from{opacity:0;transform:rotateX(-85deg) scaleY(.4)}to{opacity:1;transform:none}}
 .toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:6;background:var(--ember);color:#2a1700;font-weight:700;padding:.55rem 1.1rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s}
 .toast.show{opacity:1}
-@media(max-width:760px){.col{background:linear-gradient(180deg,transparent,rgba(7,21,31,.85) 25%)}.who span{display:none}}
+@media(max-width:760px){.col{top:auto;height:70svh;padding-top:.8rem;background:linear-gradient(180deg,transparent,rgba(7,21,31,.85) 12%)}.who span{display:none}#count{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.aurora,.paper{animation:none}}
 </style>
 </head>
@@ -92,7 +96,7 @@ label{display:block;font-weight:600;font-size:.88rem;margin:.9rem 0 .3rem}
       <div class="row"><button class="btn pink" id="send" type="button">Mektubu gönder</button></div>
     </section>
 
-    <section class="glass">
+    <section class="glass" id="mail">
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tabIn" aria-selected="true" type="button">Gelen</button>
         <button class="tab" role="tab" id="tabOut" aria-selected="false" type="button">Gönderilen</button>
@@ -100,13 +104,11 @@ label{display:block;font-weight:600;font-size:.88rem;margin:.9rem 0 .3rem}
       <div id="list"></div>
     </section>
 
-    <section class="glass">
-      <h2>Gruba arkadaş ekle</h2>
-      <div class="row" style="margin-top:0;flex-wrap:nowrap">
-        <input type="text" id="newp" maxlength="30" placeholder="İsim">
+    <section class="glass" style="padding:.6rem">
+      <div class="row" style="margin:0;flex-wrap:nowrap">
+        <input type="text" id="newp" maxlength="30" placeholder="Gruba arkadaş ekle: isim yaz" aria-label="Arkadaş adı">
         <button class="btn" id="addp" type="button">Ekle</button>
       </div>
-      <p class="muted">Eklenen kişi sol üstten kendi adını seçip ilk girişte şifresini belirler.</p>
     </section>
   </div>
 </div>
@@ -134,6 +136,11 @@ const $=id=>document.getElementById(id);
 const DEFAULTS=['Işıl','Şen','Ahmetselim','Selman','Hümeyra','Samet','Sümeyye'];
 const slugOf=n=>n.toLocaleLowerCase('tr').replace(/ş/g,'s').replace(/ı/g,'i').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[^a-z0-9]/g,'');
 const emailOf=s=>s+'@yilbasi.app';
+const UNLOCK=1798750800000; /* 1 Ocak 2027 00:00 (Türkiye saati) */
+let srvOff=0,bodies={},bodyOff=null;
+onValue(ref(db,'.info/serverTimeOffset'),s=>srvOff=s.val()||0);
+const nowMs=()=>Date.now()+srvOff,unlocked=()=>nowMs()>=UNLOCK;
+function attachBodies(){if(bodyOff||!me||!unlocked())return;bodyOff=onValue(ref(db,'body/'+me),s=>{bodies=s.val()||{}},()=>{})}
 let people={},claimed={},me=null,tab='in',inbox={},outbox={},offs=[];
 DEFAULTS.forEach(n=>people[slugOf(n)]=n);
 
@@ -185,7 +192,7 @@ $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
 $('logout').onclick=()=>signOut(auth);
 
 onAuthStateChanged(auth,async u=>{
-  offs.forEach(f=>f());offs=[];inbox={};outbox={};
+  offs.forEach(f=>f());offs=[];inbox={};outbox={};bodies={};if(bodyOff){bodyOff();bodyOff=null}
   if(!u){me=null;$('login').classList.remove('hidden');$('app').classList.add('hidden');$('logout').classList.add('hidden');$('who').disabled=false;renderPeople();renderList();return}
   try{
     const s=await get(ref(db,'uids/'+u.uid));
@@ -195,6 +202,7 @@ onAuthStateChanged(auth,async u=>{
   $('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');
   renderPeople();$('who').value=me;$('who').disabled=true;
   offs.push(onValue(ref(db,'inbox/'+me),s=>{inbox=s.val()||{};renderList()},e=>toast('Gelen kutusu okunamadı.')));
+  attachBodies();
   offs.push(onValue(ref(db,'outbox/'+me),s=>{outbox=s.val()||{};renderList()},()=>{}));
 });
 
@@ -204,9 +212,9 @@ $('send').onclick=async()=>{
   if(!to)return toast('Alıcı seç.');
   if(!text)return toast('Önce mektubu yaz.');
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  const l={from:people[me],fromSlug:me,to:people[to],toSlug:to,text,ts:Date.now()};
+  const l={from:people[me],fromSlug:me,to:people[to],toSlug:to,text,ts:nowMs()},meta={from:l.from,fromSlug:me,to:l.to,toSlug:to,ts:l.ts};
   try{
-    await update(ref(db),{['inbox/'+to+'/'+id]:l,['outbox/'+me+'/'+id]:l});
+    await update(ref(db),{['inbox/'+to+'/'+id]:meta,['body/'+to+'/'+id]:{fromSlug:me,text},['outbox/'+me+'/'+id]:l});
     $('text').value='';toast('Mektup '+people[to]+'’e gönderildi.');
   }catch(e){toast('Gönderilemedi: '+(e.code||e.message))}
 };
@@ -214,6 +222,7 @@ $('tabIn').onclick=()=>{tab='in';renderList()};
 $('tabOut').onclick=()=>{tab='out';renderList()};
 const seen=()=>{try{return JSON.parse(localStorage.getItem('seen:'+me)||'[]')}catch(e){return[]}};
 function renderList(){
+  buildTreeLetters();
   $('tabIn').setAttribute('aria-selected',tab==='in');$('tabOut').setAttribute('aria-selected',tab==='out');
   const box=$('list');box.innerHTML='';
   const src=tab==='in'?inbox:outbox,sn=tab==='in'?seen():[];
@@ -222,21 +231,27 @@ function renderList(){
   items.forEach(([id,l])=>{
     const b=document.createElement('button');b.type='button';b.className='env'+(tab==='in'&&!sn.includes(id)?' new':'');
     const t=document.createElement('b');t.textContent=tab==='in'?l.from+' yazdı':l.to+' için yazdın';
-    const d=document.createElement('small');d.textContent=new Date(l.ts).toLocaleDateString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-    b.append(t,d);b.onclick=()=>openLetter(id,l);box.appendChild(b);
+    const d=document.createElement('small');d.textContent=(tab==='in'&&!unlocked()?'mühürlü, 1 Ocak’ta açılır':new Date(l.ts).toLocaleDateString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}));
+    b.append(t,d);b.onclick=()=>openLetter(id,l,tab);box.appendChild(b);
   });
 }
-function openLetter(id,l){
+function openLetter(id,l,kind){
   const p=$('paper');p.innerHTML='';
-  const m=document.createElement('div');m.className='meta';m.textContent=(tab==='in'?l.from+' → sen':'sen → '+l.to)+' · '+new Date(l.ts).toLocaleString('tr-TR');
-  const t=document.createElement('p');t.textContent=l.text;
+  const locked=kind==='in'&&!unlocked();
+  const m=document.createElement('div');m.className='meta';m.textContent=(kind==='in'?l.from+' → sen':'sen → '+l.to)+' · '+new Date(l.ts).toLocaleString('tr-TR');
+  const t=document.createElement('p');
+  t.textContent=locked?'Bu mektup mühürlü. '+l.from+' sana bir şey yazmış, ama yeni yıl gelene kadar açılamaz. 1 Ocak’ta tekrar gel.':(kind==='in'?(bodies[id]&&bodies[id].text)||l.text||'Yükleniyor… birkaç saniye sonra tekrar aç.':l.text);
   const r=document.createElement('div');r.className='row';
   const c=document.createElement('button');c.className='btn';c.type='button';c.textContent='Kapat';c.onclick=()=>$('modal').classList.add('hidden');
-  const d=document.createElement('button');d.className='btn line';d.type='button';d.style.color='#6b2740';d.style.borderColor='#6b2740';d.textContent='Sil';
-  d.onclick=async()=>{if(!confirm('Bu mektup senin kutundan silinsin mi?'))return;
-    try{await update(ref(db),{[(tab==='in'?'inbox/':'outbox/')+me+'/'+id]:null});$('modal').classList.add('hidden')}catch(e){toast('Silinemedi.')}};
-  r.append(c,d);p.append(m,t,r);$('modal').classList.remove('hidden');
-  if(tab==='in'){const s=seen();if(!s.includes(id)){s.push(id);try{localStorage.setItem('seen:'+me,JSON.stringify(s))}catch(e){}renderList()}}
+  r.append(c);
+  if(!locked){
+    const d=document.createElement('button');d.className='btn line';d.type='button';d.style.color='#6b2740';d.style.borderColor='#6b2740';d.textContent='Sil';
+    d.onclick=async()=>{if(!confirm('Bu mektup senin kutundan silinsin mi?'))return;
+      try{const u=kind==='in'?{['inbox/'+me+'/'+id]:null,['body/'+me+'/'+id]:null}:{['outbox/'+me+'/'+id]:null};await update(ref(db),u);$('modal').classList.add('hidden')}catch(e){toast('Silinemedi.')}};
+    r.append(d);
+  }
+  p.append(m,t,r);$('modal').classList.remove('hidden');
+  if(kind==='in'&&!locked){const s=seen();if(!s.includes(id)){s.push(id);try{localStorage.setItem('seen:'+me,JSON.stringify(s))}catch(e){}renderList()}}
 }
 $('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.add('hidden')};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.add('hidden')});
@@ -251,11 +266,11 @@ $('addp').onclick=async()=>{
 $('newp').addEventListener('keydown',e=>{if(e.key==='Enter')$('addp').click()});
 
 /* ---- Geri sayım ---- */
-const target=new Date(2027,0,1);
+let wasLocked=true;
 (function tick(){
-  const d=target-new Date(),c=$('count');
-  if(d<=0)c.textContent='Yeni yılınız kutlu olsun! 🎉';
-  else{const g=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;c.textContent=`${g}g ${h}s ${m}d ${s}sn`}
+  const d=UNLOCK-nowMs(),c=$('count');
+  if(d<=0){c.textContent='Yeni yılınız kutlu olsun! 🎉';if(wasLocked){wasLocked=false;attachBodies();renderList()}}
+  else{const g=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;c.textContent=`🔒 ${g}g ${h}s ${m}d ${s}sn`}
   setTimeout(tick,1000);
 })();
 
@@ -297,6 +312,26 @@ const bulbs=[],cols=[0xff7eb6,0xffb454,0x5ef2c2,0xffffff,0x6aa8ff];
   b.position.set(Math.cos(a)*(r*t+.05),y+h/2-t*h,Math.sin(a)*(r*t+.05));b.userData.ph=Math.random()*6;spin.add(b);bulbs.push(b)}});
 const tk=new THREE.Mesh(new THREE.CylinderGeometry(.4,.5,.9,10),new THREE.MeshStandardMaterial({color:0x4a3220}));tk.position.y=.2;spin.add(tk);
 const gifts=new THREE.Group();spin.add(gifts);
+const lg=new THREE.Group();spin.add(lg);
+function envTex(name,isNew){
+  const c=document.createElement('canvas');c.width=256;c.height=150;const x=c.getContext('2d');
+  x.fillStyle='#ffe3ad';x.fillRect(4,4,248,142);
+  x.strokeStyle='rgba(120,70,20,.45)';x.lineWidth=4;x.strokeRect(4,4,248,142);
+  x.beginPath();x.moveTo(6,8);x.lineTo(128,76);x.lineTo(250,8);x.stroke();
+  x.fillStyle=isNew?'#ff4f9a':'#c9892f';x.beginPath();x.arc(128,76,15,0,7);x.fill();
+  x.fillStyle='#2b2433';x.font='700 36px "Bricolage Grotesque",sans-serif';x.textAlign='center';
+  x.fillText(name.slice(0,11),128,128);
+  const t=new THREE.CanvasTexture(c);return t;
+}
+function buildTreeLetters(){
+  while(lg.children.length){const o=lg.children[0];o.material.map.dispose();o.material.dispose();lg.remove(o)}
+  const sn=seen();
+  Object.entries(inbox).sort((a,b)=>a[1].ts-b[1].ts).slice(-36).forEach(([id,l],i)=>{
+    const y=1.3+((i*0.83)%4.4),a=i*2.4,rad=Math.max(.3,(6.2-y)*.42)+.45;
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:envTex(l.from,!sn.includes(id))}));
+    sp.scale.set(1.5,.88,1);sp.position.set(Math.cos(a)*rad,y,Math.sin(a)*rad);sp.userData={id,l};lg.add(sp);
+  });
+}
 function buildGifts(){
   while(gifts.children.length)gifts.remove(gifts.children[0]);
   const pal=[0xff7eb6,0x5ef2c2,0xffb454,0x6aa8ff,0xb48cff,0xff6b5e],ks=Object.keys(people);
@@ -316,8 +351,15 @@ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferA
 scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.1,transparent:true,opacity:.9})));
 
 let drag=false,lx=0,rot=0,px=0,py=0;
-canvas.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointerup',()=>drag=false);
+let dx0=0,dy0=0;const ray=new THREE.Raycaster();
+canvas.addEventListener('pointerdown',e=>{drag=true;lx=dx0=e.clientX;dy0=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointerup',e=>{
+  drag=false;
+  if(Math.hypot(e.clientX-dx0,e.clientY-dy0)>6||!lg.children.length)return;
+  ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:-(e.clientY/innerHeight)*2+1},camera);
+  const h=ray.intersectObjects(lg.children)[0];
+  if(h)openLetter(h.object.userData.id,h.object.userData.l,'in');
+});
 canvas.addEventListener('pointermove',e=>{if(drag){rot+=(e.clientX-lx)*.01;lx=e.clientX}px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let wide=true;
