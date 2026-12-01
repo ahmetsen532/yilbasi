@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kış Postası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#07151f;--teal:#0e3a47;--aurora:#5ef2c2;--pink:#ff7eb6;--ember:#ffb454;--snow:#eef6ff;--paper:#fff7e6;--ink:#2b2433;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;color:var(--snow);background:var(--sky);overflow:hidden}
+.aurora{position:fixed;inset:0;z-index:0;background:
+ radial-gradient(60% 50% at 20% 15%,rgba(94,242,194,.28),transparent 70%),
+ radial-gradient(50% 40% at 75% 5%,rgba(255,126,182,.22),transparent 70%),
+ linear-gradient(180deg,#0a2230 0%,#07151f 70%);animation:sway 18s ease-in-out infinite alternate}
+@keyframes sway{to{filter:hue-rotate(35deg);transform:scale(1.08)}}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;cursor:grab;touch-action:pan-y}
+.bar{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.2rem;pointer-events:none}
+.bar>*{pointer-events:auto}
+.who{display:flex;align-items:center;gap:.6rem;background:rgba(7,21,31,.7);backdrop-filter:blur(10px);border:1px solid rgba(238,246,255,.18);border-radius:999px;padding:.35rem .5rem .35rem 1rem}
+.who span{font-size:.85rem;opacity:.8}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--paper);border:2px solid transparent;border-radius:12px;padding:.55rem .8rem;width:100%}
+.who select{width:auto;border-radius:999px;font-weight:600}
+textarea{font:500 1.3rem/1.3 Caveat,cursive;min-height:150px;resize:vertical}
+:focus-visible{outline:3px solid var(--aurora);outline-offset:2px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:.65rem 1.1rem;cursor:pointer;background:var(--aurora);color:#04231b}
+.btn.pink{background:var(--pink);color:#2a0618}
+.btn.line{background:transparent;color:var(--snow);border:1px solid rgba(238,246,255,.35);font-weight:600;padding:.4rem .8rem;font-size:.85rem}
+#count{font-weight:800;font-size:1.05rem;color:var(--ember);background:rgba(7,21,31,.7);backdrop-filter:blur(10px);padding:.45rem 1rem;border-radius:999px}
+.col{position:fixed;z-index:2;top:0;right:0;bottom:0;width:min(470px,100%);overflow:auto;padding:5rem 1.2rem 2rem}
+.glass{background:rgba(7,21,31,.78);backdrop-filter:blur(14px);border:1px solid rgba(238,246,255,.15);border-radius:20px;padding:1.3rem;margin-bottom:1rem}
+h1{font:800 clamp(2rem,5vw,2.8rem)/1 "Bricolage Grotesque",serif;margin:0 0 .5rem;letter-spacing:-.03em}
+h2{font:800 1.3rem/1.2 "Bricolage Grotesque";margin:0 0 .8rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:.9rem 0 .3rem}
+.muted{opacity:.75;font-size:.88rem;margin:.5rem 0 0}
+.err{color:#ffb3c6;font-weight:600;min-height:1.4em;margin:.6rem 0 0}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
+.tabs{display:flex;gap:.4rem;margin-bottom:1rem}
+.tab{font:inherit;font-weight:600;background:transparent;color:var(--snow);border:1px solid rgba(238,246,255,.3);border-radius:999px;padding:.3rem .9rem;cursor:pointer}
+.tab[aria-selected=true]{background:var(--snow);color:var(--sky)}
+.env{width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:0;margin:0 0 .7rem;padding:.9rem 1rem .9rem 3.2rem;border-radius:12px;position:relative;background:linear-gradient(135deg,#ffe8b8,#ffd9a0);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s}
+.env:hover{transform:translateY(-3px) rotate(-.6deg)}
+.env::before{content:"💌";position:absolute;left:.9rem;top:50%;transform:translateY(-50%);font-size:1.5rem}
+.env b{display:block}.env small{opacity:.65}
+.env.new::after{content:"yeni";position:absolute;right:.8rem;top:.7rem;background:var(--pink);color:#fff;font-size:.72rem;font-weight:700;padding:.1rem .5rem;border-radius:999px}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;z-index:5;background:rgba(3,10,16,.75);display:grid;place-items:center;padding:1rem;perspective:900px}
+.paper{background:var(--paper);color:var(--ink);width:min(520px,100%);max-height:85vh;overflow:auto;border-radius:6px;padding:1.6rem 1.6rem 1.2rem;box-shadow:0 20px 60px rgba(0,0,0,.6);transform-origin:top;animation:unfold .6s cubic-bezier(.2,.8,.2,1);background-image:repeating-linear-gradient(transparent 0 33px,rgba(120,90,60,.15) 33px 34px)}
+.paper p{font:500 1.5rem/34px Caveat,cursive;margin:.5rem 0 1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.paper .meta{font-size:.85rem;opacity:.7}
+@keyframes unfold{from{opacity:0;transform:rotateX(-85deg) scaleY(.4)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:6;background:var(--ember);color:#2a1700;font-weight:700;padding:.55rem 1.1rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.show{opacity:1}
+@media(max-width:760px){.col{background:linear-gradient(180deg,transparent,rgba(7,21,31,.85) 25%)}.who span{display:none}}
+@media(prefers-reduced-motion:reduce){.aurora,.paper{animation:none}}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<canvas id="scene" aria-label="3D kış manzarası"></canvas>
+
+<div class="bar">
+  <div class="who">
+    <span>Ben</span>
+    <select id="who" aria-label="Kimsin?"></select>
+    <button class="btn line hidden" id="logout" type="button">Çıkış</button>
+  </div>
+  <div id="count"></div>
+</div>
+
+<div class="col">
+  <section class="glass" id="login">
+    <h1>Kış Postası</h1>
+    <p class="muted" id="loginHint">Sol üstten adını seç, şifreni gir.</p>
+    <label for="pw" id="pwLabel">Şifre</label>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="En az 6 karakter">
+    <p class="err" id="err" role="alert"></p>
+    <div class="row"><button class="btn" id="go" type="button">Giriş yap</button></div>
+    <p class="muted">Şifreni sadece sen bilirsin, mektupların da sadece sana ve yazana görünür.</p>
+  </section>
+
+  <div id="app" class="hidden">
+    <section class="glass">
+      <h2>Mektup yaz</h2>
+      <label for="to">Kime</label>
+      <select id="to"></select>
+      <label for="text">Mektubun</label>
+      <textarea id="text" maxlength="2500" placeholder="Yeni yıl için ne dilersin?"></textarea>
+      <div class="row"><button class="btn pink" id="send" type="button">Mektubu gönder</button></div>
+    </section>
+
+    <section class="glass">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tabIn" aria-selected="true" type="button">Gelen</button>
+        <button class="tab" role="tab" id="tabOut" aria-selected="false" type="button">Gönderilen</button>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <section class="glass">
+      <h2>Gruba arkadaş ekle</h2>
+      <div class="row" style="margin-top:0;flex-wrap:nowrap">
+        <input type="text" id="newp" maxlength="30" placeholder="İsim">
+        <button class="btn" id="addp" type="button">Ekle</button>
+      </div>
+      <p class="muted">Eklenen kişi sol üstten kendi adını seçip ilk girişte şifresini belirler.</p>
+    </section>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal"><div class="paper" id="paper"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getDatabase,ref,get,onValue,update} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyBGPACobavXOl6hYy_1Irzb19xq3ndyKw8",
+  authDomain:"my-awesome-4fbd3.firebaseapp.com",
+  /* Firebase konsolunda Realtime Database sayfasının üstünde yazan adresi buraya yapıştır.
+     Avrupa bölgesiyse şuna benzer: https://my-awesome-4fbd3-default-rtdb.europe-west1.firebasedatabase.app */
+  databaseURL:"https://my-awesome-4fbd3-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"my-awesome-4fbd3",
+  appId:"1:27941232498:web:dc46fc7cba17101967c7eb"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
+const $=id=>document.getElementById(id);
+const DEFAULTS=['Işıl','Şen','Ahmetselim','Selman','Hümeyra','Samet','Sümeyye'];
+const slugOf=n=>n.toLocaleLowerCase('tr').replace(/ş/g,'s').replace(/ı/g,'i').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[^a-z0-9]/g,'');
+const emailOf=s=>s+'@yilbasi.app';
+let people={},claimed={},me=null,tab='in',inbox={},outbox={},offs=[];
+DEFAULTS.forEach(n=>people[slugOf(n)]=n);
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2800)}
+const setErr=m=>$('err').textContent=m||'';
+
+/* ---- Kişiler (herkese açık) ---- */
+onValue(ref(db,'people'),s=>{const v=s.val()||{};Object.keys(v).forEach(k=>people[k]=v[k].name);renderPeople();buildGifts()},()=>{});
+onValue(ref(db,'claimed'),s=>{claimed=s.val()||{};updateLoginMode()},()=>{});
+function renderPeople(){
+  const w=$('who'),wv=w.value;w.innerHTML='';
+  Object.entries(people).forEach(([k,n])=>w.add(new Option(n,k)));
+  if(me)w.value=me;else if(wv&&people[wv])w.value=wv;
+  const t=$('to'),tv=t.value;t.innerHTML='';
+  Object.entries(people).filter(([k])=>k!==me).forEach(([k,n])=>t.add(new Option(n,k)));
+  if(tv)t.value=tv;
+  updateLoginMode();
+}
+function updateLoginMode(){
+  if(me)return;
+  const k=$('who').value,isNew=k&&!claimed[k];
+  $('go').textContent=isNew?'Şifremi belirle':'Giriş yap';
+  $('pw').autocomplete=isNew?'new-password':'current-password';
+  $('loginHint').textContent=isNew?(people[k]||'')+' için ilk giriş. Kendine bir şifre belirle.':(people[k]||'')+', şifrenle giriş yap.';
+}
+$('who').onchange=()=>{setErr();updateLoginMode()};
+
+/* ---- Giriş ---- */
+$('go').onclick=async()=>{
+  setErr();
+  const k=$('who').value,pw=$('pw').value;
+  if(!k)return setErr('Önce sol üstten adını seç.');
+  if(pw.length<6)return setErr('Şifre en az 6 karakter olmalı.');
+  try{
+    if(!claimed[k]){
+      const c=await createUserWithEmailAndPassword(auth,emailOf(k),pw);
+      await update(ref(db),{['uids/'+c.user.uid]:k,['claimed/'+k]:c.user.uid,['people/'+k]:{name:people[k]}});
+      toast('Hoş geldin '+people[k]+', şifren belirlendi.');
+    }else{
+      await signInWithEmailAndPassword(auth,emailOf(k),pw);
+    }
+    $('pw').value='';
+  }catch(e){
+    const m={'auth/invalid-credential':'Şifre yanlış.','auth/wrong-password':'Şifre yanlış.','auth/user-not-found':'Bu isim için şifre belirlenmemiş.','auth/email-already-in-use':'Bu isim için zaten şifre belirlenmiş. Giriş yapmayı dene.','auth/weak-password':'Şifre çok zayıf.','auth/network-request-failed':'İnternet bağlantısını kontrol et.','auth/too-many-requests':'Çok fazla deneme yapıldı, biraz bekle.','auth/operation-not-allowed':'Firebase’de E-posta/Şifre girişi açık değil.'}[e.code];
+    setErr(m||'Bir hata oldu: '+(e.code||e.message));
+  }
+};
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+$('logout').onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async u=>{
+  offs.forEach(f=>f());offs=[];inbox={};outbox={};
+  if(!u){me=null;$('login').classList.remove('hidden');$('app').classList.add('hidden');$('logout').classList.add('hidden');$('who').disabled=false;renderPeople();renderList();return}
+  try{
+    const s=await get(ref(db,'uids/'+u.uid));
+    me=s.val();
+    if(!me){setErr('Bu hesap bir isme bağlı değil.');await signOut(auth);return}
+  }catch(e){setErr('Bağlantı kurulamadı. Güvenlik kurallarını kontrol et.');return}
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');
+  renderPeople();$('who').value=me;$('who').disabled=true;
+  offs.push(onValue(ref(db,'inbox/'+me),s=>{inbox=s.val()||{};renderList()},e=>toast('Gelen kutusu okunamadı.')));
+  offs.push(onValue(ref(db,'outbox/'+me),s=>{outbox=s.val()||{};renderList()},()=>{}));
+});
+
+/* ---- Mektup ---- */
+$('send').onclick=async()=>{
+  const text=$('text').value.trim(),to=$('to').value;
+  if(!to)return toast('Alıcı seç.');
+  if(!text)return toast('Önce mektubu yaz.');
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const l={from:people[me],fromSlug:me,to:people[to],toSlug:to,text,ts:Date.now()};
+  try{
+    await update(ref(db),{['inbox/'+to+'/'+id]:l,['outbox/'+me+'/'+id]:l});
+    $('text').value='';toast('Mektup '+people[to]+'’e gönderildi.');
+  }catch(e){toast('Gönderilemedi: '+(e.code||e.message))}
+};
+$('tabIn').onclick=()=>{tab='in';renderList()};
+$('tabOut').onclick=()=>{tab='out';renderList()};
+const seen=()=>{try{return JSON.parse(localStorage.getItem('seen:'+me)||'[]')}catch(e){return[]}};
+function renderList(){
+  $('tabIn').setAttribute('aria-selected',tab==='in');$('tabOut').setAttribute('aria-selected',tab==='out');
+  const box=$('list');box.innerHTML='';
+  const src=tab==='in'?inbox:outbox,sn=tab==='in'?seen():[];
+  const items=Object.entries(src).sort((a,b)=>b[1].ts-a[1].ts);
+  if(!items.length){const p=document.createElement('p');p.className='muted';p.textContent=tab==='in'?'Henüz sana mektup gelmedi.':'Henüz mektup göndermedin.';box.appendChild(p);return}
+  items.forEach(([id,l])=>{
+    const b=document.createElement('button');b.type='button';b.className='env'+(tab==='in'&&!sn.includes(id)?' new':'');
+    const t=document.createElement('b');t.textContent=tab==='in'?l.from+' yazdı':l.to+' için yazdın';
+    const d=document.createElement('small');d.textContent=new Date(l.ts).toLocaleDateString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+    b.append(t,d);b.onclick=()=>openLetter(id,l);box.appendChild(b);
+  });
+}
+function openLetter(id,l){
+  const p=$('paper');p.innerHTML='';
+  const m=document.createElement('div');m.className='meta';m.textContent=(tab==='in'?l.from+' → sen':'sen → '+l.to)+' · '+new Date(l.ts).toLocaleString('tr-TR');
+  const t=document.createElement('p');t.textContent=l.text;
+  const r=document.createElement('div');r.className='row';
+  const c=document.createElement('button');c.className='btn';c.type='button';c.textContent='Kapat';c.onclick=()=>$('modal').classList.add('hidden');
+  const d=document.createElement('button');d.className='btn line';d.type='button';d.style.color='#6b2740';d.style.borderColor='#6b2740';d.textContent='Sil';
+  d.onclick=async()=>{if(!confirm('Bu mektup senin kutundan silinsin mi?'))return;
+    try{await update(ref(db),{[(tab==='in'?'inbox/':'outbox/')+me+'/'+id]:null});$('modal').classList.add('hidden')}catch(e){toast('Silinemedi.')}};
+  r.append(c,d);p.append(m,t,r);$('modal').classList.remove('hidden');
+  if(tab==='in'){const s=seen();if(!s.includes(id)){s.push(id);try{localStorage.setItem('seen:'+me,JSON.stringify(s))}catch(e){}renderList()}}
+}
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.add('hidden')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.add('hidden')});
+
+/* ---- Arkadaş ekle ---- */
+$('addp').onclick=async()=>{
+  const n=$('newp').value.trim(),k=slugOf(n);
+  if(!k)return toast('Geçerli bir isim yaz.');
+  if(people[k])return toast(n+' zaten listede.');
+  try{await update(ref(db),{['people/'+k]:{name:n}});$('newp').value='';toast(n+' eklendi.')}catch(e){toast('Eklenemedi: '+(e.code||e.message))}
+};
+$('newp').addEventListener('keydown',e=>{if(e.key==='Enter')$('addp').click()});
+
+/* ---- Geri sayım ---- */
+const target=new Date(2027,0,1);
+(function tick(){
+  const d=target-new Date(),c=$('count');
+  if(d<=0)c.textContent='Yeni yılınız kutlu olsun! 🎉';
+  else{const g=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;c.textContent=`${g}g ${h}s ${m}d ${s}sn`}
+  setTimeout(tick,1000);
+})();
+
+/* ---- 3D sahne ---- */
+const canvas=$('scene'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0a2230,14,44);
+const camera=new THREE.PerspectiveCamera(50,1,.1,120);
+scene.add(new THREE.AmbientLight(0x9fb6ff,.6));
+const moonL=new THREE.DirectionalLight(0xdfe9ff,.9);moonL.position.set(-8,12,4);scene.add(moonL);
+const glow=new THREE.PointLight(0xffb454,1.3,12);scene.add(glow);
+const pine=new THREE.MeshStandardMaterial({color:0x1b5e50,roughness:.9,flatShading:true});
+function makePine(s){
+  const g=new THREE.Group();
+  [[1.2,1.5,.9],[.95,1.4,1.7],[.7,1.3,2.5]].forEach(([r,h,y])=>{const c=new THREE.Mesh(new THREE.ConeGeometry(r*s,h*s,7),pine);c.position.y=y*s;g.add(c)});
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.15*s,.2*s,.6*s,6),new THREE.MeshStandardMaterial({color:0x4a3220}));tr.position.y=.2*s;g.add(tr);return g;
+}
+const ground=new THREE.Mesh(new THREE.CircleGeometry(60,48),new THREE.MeshStandardMaterial({color:0xdce8f7,roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-.2;scene.add(ground);
+for(let i=0;i<46;i++){
+  const a=Math.random()*Math.PI*2,r=9+Math.random()*22,p=makePine(.8+Math.random()*1.1);
+  p.position.set(Math.cos(a)*r,-.2,Math.sin(a)*r-6);scene.add(p);
+}
+const moon=new THREE.Mesh(new THREE.SphereGeometry(2.2,24,24),new THREE.MeshBasicMaterial({color:0xfff3cf,fog:false}));
+moon.position.set(-14,13,-34);scene.add(moon);
+const sp=new Float32Array(900*3);for(let i=0;i<900;i++){const a=Math.random()*Math.PI*2,e=Math.random()*1.2+.1,r=70;sp[i*3]=Math.cos(a)*Math.cos(e)*r;sp[i*3+1]=Math.sin(e)*r;sp[i*3+2]=-Math.abs(Math.sin(a)*Math.cos(e)*r)-10}
+const sg0=new THREE.BufferGeometry();sg0.setAttribute('position',new THREE.BufferAttribute(sp,3));
+scene.add(new THREE.Points(sg0,new THREE.PointsMaterial({color:0xffffff,size:.35,fog:false})));
+
+const hero=new THREE.Group();scene.add(hero);
+const spin=new THREE.Group();hero.add(spin);
+[[2.4,2.4,1.5],[2,2.2,2.7],[1.6,2,3.8],[1.15,1.8,4.8]].forEach(([r,h,y])=>{const c=new THREE.Mesh(new THREE.ConeGeometry(r,h,9),pine);c.position.y=y;spin.add(c)});
+const star=new THREE.Mesh(new THREE.OctahedronGeometry(.42),new THREE.MeshStandardMaterial({color:0xffb454,emissive:0xffb454}));
+star.position.y=6.2;star.scale.y=1.5;spin.add(star);
+const bulbs=[],cols=[0xff7eb6,0xffb454,0x5ef2c2,0xffffff,0x6aa8ff];
+[[2.4,2.4,1.5],[2,2.2,2.7],[1.6,2,3.8],[1.15,1.8,4.8]].forEach(([r,h,y])=>{for(let i=0;i<10;i++){
+  const t=.2+Math.random()*.7,a=Math.random()*6.28,c=cols[i%cols.length];
+  const b=new THREE.Mesh(new THREE.SphereGeometry(.11,10,10),new THREE.MeshStandardMaterial({color:c,emissive:c}));
+  b.position.set(Math.cos(a)*(r*t+.05),y+h/2-t*h,Math.sin(a)*(r*t+.05));b.userData.ph=Math.random()*6;spin.add(b);bulbs.push(b)}});
+const tk=new THREE.Mesh(new THREE.CylinderGeometry(.4,.5,.9,10),new THREE.MeshStandardMaterial({color:0x4a3220}));tk.position.y=.2;spin.add(tk);
+const gifts=new THREE.Group();spin.add(gifts);
+function buildGifts(){
+  while(gifts.children.length)gifts.remove(gifts.children[0]);
+  const pal=[0xff7eb6,0x5ef2c2,0xffb454,0x6aa8ff,0xb48cff,0xff6b5e],ks=Object.keys(people);
+  ks.forEach((k,i)=>{
+    const a=i/ks.length*6.28,s=.6+((i*37)%5)*.07,g=new THREE.Group();
+    const bx=new THREE.Mesh(new THREE.BoxGeometry(s,s,s),new THREE.MeshStandardMaterial({color:pal[i%pal.length],roughness:.5}));
+    const rm=new THREE.MeshStandardMaterial({color:0xfff2c2});
+    g.add(bx,new THREE.Mesh(new THREE.BoxGeometry(s*1.03,s*1.03,s*.14),rm),new THREE.Mesh(new THREE.BoxGeometry(s*.14,s*1.03,s*1.03),rm));
+    g.position.set(Math.cos(a)*3.4,s/2-.2,Math.sin(a)*3.4);g.rotation.y=-a;gifts.add(g);
+  });
+}
+buildGifts();
+
+const N=1600,pos=new Float32Array(N*3),vel=new Float32Array(N);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*34;pos[i*3+1]=Math.random()*16;pos[i*3+2]=(Math.random()-.5)*34;vel[i]=.4+Math.random()*.8}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.1,transparent:true,opacity:.9})));
+
+let drag=false,lx=0,rot=0,px=0,py=0;
+canvas.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointerup',()=>drag=false);
+canvas.addEventListener('pointermove',e=>{if(drag){rot+=(e.clientX-lx)*.01;lx=e.clientX}px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let wide=true;
+function resize(){
+  const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  wide=w>760;hero.position.set(wide?-3.2:0,0,0);hero.scale.setScalar(wide?1:.8);
+  glow.position.set(hero.position.x,3,3);camera.updateProjectionMatrix();
+}
+addEventListener('resize',resize);resize();
+const clock=new THREE.Clock();
+(function loop(){
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  if(!reduce&&!drag)rot+=dt*.25;
+  spin.rotation.y+=(rot-spin.rotation.y)*.1;
+  camera.position.set(px*2,4.2-py*1.2,wide?13:17);camera.lookAt(hero.position.x*.6,3.4,0);
+  star.rotation.y=t*1.5;star.material.emissiveIntensity=.7+Math.sin(t*3)*.3;
+  bulbs.forEach(b=>b.material.emissiveIntensity=.4+Math.abs(Math.sin(t*2+b.userData.ph))*.9);
+  if(!reduce){const p=sg.attributes.position.array;
+    for(let i=0;i<N;i++){p[i*3+1]-=vel[i]*dt;p[i*3]+=Math.sin(t+i)*dt*.15;
+      if(p[i*3+1]<-.2){p[i*3+1]=16;p[i*3]=(Math.random()-.5)*34;p[i*3+2]=(Math.random()-.5)*34}}
+    sg.attributes.position.needsUpdate=true}
+  renderer.render(scene,camera);requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
