@@ -6,7 +6,7 @@
 <title>Kış Postası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&family=Patrick+Hand&family=Dancing+Script:wght@500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--sky:#07151f;--teal:#0e3a47;--aurora:#5ef2c2;--pink:#ff7eb6;--ember:#ffb454;--snow:#eef6ff;--paper:#fff7e6;--ink:#2b2433;color-scheme:dark}
 *{box-sizing:border-box}
@@ -18,13 +18,14 @@ body{font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;color:var(--sn
  linear-gradient(180deg,#0a2230 0%,#07151f 70%);animation:sway 18s ease-in-out infinite alternate}
 @keyframes sway{to{filter:hue-rotate(35deg);transform:scale(1.08)}}
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;cursor:grab;touch-action:pan-y}
-.bar{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.2rem;pointer-events:none}
+.bar{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;padding:1rem 1.2rem;pointer-events:none}
+.bar .btn.line{background:rgba(7,21,31,.7);backdrop-filter:blur(10px)}
 .bar>*{pointer-events:auto}
 .who{display:flex;align-items:center;gap:.6rem;background:rgba(7,21,31,.7);backdrop-filter:blur(10px);border:1px solid rgba(238,246,255,.18);border-radius:999px;padding:.35rem .5rem .35rem 1rem}
 .who span{font-size:.85rem;opacity:.8}
 select,input,textarea{font:inherit;color:var(--ink);background:var(--paper);border:2px solid transparent;border-radius:12px;padding:.55rem .8rem;width:100%}
 .who select{width:auto;border-radius:999px;font-weight:600}
-textarea{font:500 1.3rem/1.3 Caveat,cursive;min-height:90px;height:110px;resize:none}
+textarea{line-height:34px;min-height:90px;height:112px;resize:none;padding:.2rem .8rem;background-attachment:local}
 :focus-visible{outline:3px solid var(--aurora);outline-offset:2px}
 .btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:.65rem 1.1rem;cursor:pointer;background:var(--aurora);color:#04231b}
 .btn.pink{background:var(--pink);color:#2a0618}
@@ -52,9 +53,22 @@ label{display:block;font-weight:600;font-size:.88rem;margin:.6rem 0 .25rem}
 .env.new::after{content:"yeni";position:absolute;right:.8rem;top:.7rem;background:var(--pink);color:#fff;font-size:.72rem;font-weight:700;padding:.1rem .5rem;border-radius:999px}
 .hidden{display:none!important}
 .modal{position:fixed;inset:0;z-index:5;background:rgba(3,10,16,.75);display:grid;place-items:center;padding:1rem;perspective:900px}
-.paper{background:var(--paper);color:var(--ink);width:min(520px,100%);max-height:85vh;overflow:auto;border-radius:6px;padding:1.6rem 1.6rem 1.2rem;box-shadow:0 20px 60px rgba(0,0,0,.6);transform-origin:top;animation:unfold .6s cubic-bezier(.2,.8,.2,1);background-image:repeating-linear-gradient(transparent 0 33px,rgba(120,90,60,.15) 33px 34px)}
-.paper p{font:500 1.5rem/34px Caveat,cursive;margin:.5rem 0 1rem;white-space:pre-wrap;overflow-wrap:anywhere}
-.paper .meta{font-size:.85rem;opacity:.7}
+.paper{width:min(520px,100%);max-height:85vh;overflow:auto;border-radius:6px;padding:1.6rem 1.6rem 1.2rem;box-shadow:0 20px 60px rgba(0,0,0,.6);transform-origin:top;animation:unfold .6s cubic-bezier(.2,.8,.2,1)}
+.paper p{line-height:34px;margin:.5rem 0 1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.paper .meta{font:400 .85rem "Bricolage Grotesque",sans-serif;opacity:.7}
+.p-krem{background-color:#fff7e6;color:#2b2433;background-image:repeating-linear-gradient(transparent 0 33px,rgba(120,90,60,.16) 33px 34px)}
+.p-kareli{background-color:#fffdf6;color:#1f2a44;background-image:linear-gradient(rgba(70,120,200,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(70,120,200,.2) 1px,transparent 1px);background-size:34px 34px}
+.p-kirmizi{background-color:#ffd6dd;color:#5a1626;background-image:repeating-linear-gradient(transparent 0 33px,rgba(180,50,80,.22) 33px 34px)}
+.p-yildiz{background-color:#14224d;color:#fff0b8;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 40% 80%,#ffe9a8,transparent),radial-gradient(1.5px 1.5px at 85% 65%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 70%,#ffe9a8,transparent);background-size:220px 160px}
+.p-mavi{background-color:#e0f1ff;color:#17324d;background-image:repeating-linear-gradient(transparent 0 33px,rgba(50,110,180,.22) 33px 34px)}
+.f-caveat{font-family:Caveat,cursive;font-size:1.5rem;font-weight:500}
+.f-duzgun{font-family:"Patrick Hand",cursive;font-size:1.3rem}
+.f-susl{font-family:"Dancing Script",cursive;font-size:1.35rem;font-weight:500}
+.f-rahat{font-family:Kalam,cursive;font-size:1.15rem}
+.ny{position:fixed;inset:0;z-index:4;display:grid;place-content:center;text-align:center;pointer-events:none;gap:.5rem}
+.ny b{font:800 clamp(4rem,20vw,11rem)/1 "Bricolage Grotesque";color:var(--ember);text-shadow:0 0 40px rgba(255,180,84,.7);animation:nyin 6s ease-out forwards}
+.ny span{font:700 clamp(1.1rem,4vw,2rem) "Bricolage Grotesque";animation:nyin 6s ease-out forwards}
+@keyframes nyin{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.1)}}
 @keyframes unfold{from{opacity:0;transform:rotateX(-85deg) scaleY(.4)}to{opacity:1;transform:none}}
 .toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:6;background:var(--ember);color:#2a1700;font-weight:700;padding:.55rem 1.1rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s}
 .toast.show{opacity:1}
@@ -72,7 +86,8 @@ label{display:block;font-weight:600;font-size:.88rem;margin:.6rem 0 .25rem}
     <select id="who" aria-label="Kimsin?"></select>
     <button class="btn line hidden" id="logout" type="button">Çıkış</button>
   </div>
-  <div id="count"></div>
+  <div id="tools" class="hidden" style="display:flex;gap:.5rem"><button class="btn line" id="snowBtn" type="button">⛄ Kardan adamım</button><button class="btn line" id="wishBtn" type="button">🏮 Fener uçur</button></div>
+  <div style="display:flex;gap:.5rem;align-items:center"><button class="btn line hidden" id="fw" type="button">🎆 Havai fişek</button><div id="count"></div></div>
 </div>
 
 <div class="col">
@@ -92,6 +107,10 @@ label{display:block;font-weight:600;font-size:.88rem;margin:.6rem 0 .25rem}
       <label for="to">Kime</label>
       <select id="to"></select>
       <label for="text">Mektubun</label>
+      <div class="row" style="margin:0 0 .4rem;flex-wrap:nowrap">
+        <select id="padSel" aria-label="Kâğıt"><option value="krem">Krem kâğıt</option><option value="kareli">Kareli kâğıt</option><option value="kirmizi">Kırmızı kâğıt</option><option value="yildiz">Yıldızlı kâğıt</option><option value="mavi">Mavi kâğıt</option></select>
+        <select id="fontSel" aria-label="El yazısı"><option value="caveat">Çabuk yazı</option><option value="duzgun">Düzgün yazı</option><option value="susl">Süslü yazı</option><option value="rahat">Rahat yazı</option></select>
+      </div>
       <textarea id="text" maxlength="2500" placeholder="Yeni yıl için ne dilersin?"></textarea>
       <div class="row"><button class="btn pink" id="send" type="button">Mektubu gönder</button></div>
     </section>
@@ -114,6 +133,7 @@ label{display:block;font-weight:600;font-size:.88rem;margin:.6rem 0 .25rem}
 </div>
 
 <div class="modal hidden" id="modal"><div class="paper" id="paper"></div></div>
+<div class="ny hidden" id="ny"><b>2027</b><span>Yeni yılınız kutlu olsun!</span></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -138,10 +158,12 @@ const slugOf=n=>n.toLocaleLowerCase('tr').replace(/ş/g,'s').replace(/ı/g,'i').
 const emailOf=s=>s+'@yilbasi.app';
 const UNLOCK=1798750800000; /* 1 Ocak 2027 00:00 (Türkiye saati) */
 let srvOff=0,bodies={},bodyOff=null;
-onValue(ref(db,'.info/serverTimeOffset'),s=>srvOff=s.val()||0);
+let offReady=false;
+onValue(ref(db,'.info/serverTimeOffset'),s=>{srvOff=s.val()||0;offReady=true});
+setTimeout(()=>offReady=true,4000);
 const nowMs=()=>Date.now()+srvOff,unlocked=()=>nowMs()>=UNLOCK;
-function attachBodies(){if(bodyOff||!me||!unlocked())return;bodyOff=onValue(ref(db,'body/'+me),s=>{bodies=s.val()||{}},()=>{})}
-let people={},claimed={},me=null,tab='in',inbox={},outbox={},offs=[];
+function attachBodies(){if(bodyOff||!me||!unlocked())return;const a=onValue(ref(db,'body/'+me),s=>{bodies=s.val()||{}},()=>{}),b=onValue(ref(db,'wishText'),s=>{wishTexts=s.val()||{}},()=>{});bodyOff=()=>{a();b()}}
+let people={},claimed={},me=null,tab='in',inbox={},outbox={},offs=[],snowData={},wishes={},wishTexts={},lanternsLoaded=false,onModalClose=null;
 DEFAULTS.forEach(n=>people[slugOf(n)]=n);
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2800)}
@@ -192,17 +214,20 @@ $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
 $('logout').onclick=()=>signOut(auth);
 
 onAuthStateChanged(auth,async u=>{
-  offs.forEach(f=>f());offs=[];inbox={};outbox={};bodies={};if(bodyOff){bodyOff();bodyOff=null}
-  if(!u){me=null;$('login').classList.remove('hidden');$('app').classList.add('hidden');$('logout').classList.add('hidden');$('who').disabled=false;renderPeople();renderList();return}
+  offs.forEach(f=>f());offs=[];inbox={};outbox={};bodies={};wishTexts={};wishes={};snowData={};lanternsLoaded=false;if(bodyOff){bodyOff();bodyOff=null}
+  buildLanterns();buildSnowmen();
+  if(!u){me=null;$('login').classList.remove('hidden');$('app').classList.add('hidden');$('logout').classList.add('hidden');$('tools').classList.add('hidden');$('who').disabled=false;renderPeople();renderList();return}
   try{
     const s=await get(ref(db,'uids/'+u.uid));
     me=s.val();
     if(!me){setErr('Bu hesap bir isme bağlı değil.');await signOut(auth);return}
   }catch(e){setErr('Bağlantı kurulamadı. Güvenlik kurallarını kontrol et.');return}
-  $('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');$('tools').classList.remove('hidden');
   renderPeople();$('who').value=me;$('who').disabled=true;
   offs.push(onValue(ref(db,'inbox/'+me),s=>{inbox=s.val()||{};renderList()},e=>toast('Gelen kutusu okunamadı.')));
   attachBodies();
+  offs.push(onValue(ref(db,'snow'),s=>{snowData=s.val()||{};buildSnowmen()},()=>{}));
+  offs.push(onValue(ref(db,'wishes'),s=>{wishes=s.val()||{};buildLanterns();lanternsLoaded=true},()=>{}));
   offs.push(onValue(ref(db,'outbox/'+me),s=>{outbox=s.val()||{};renderList()},()=>{}));
 });
 
@@ -212,12 +237,13 @@ $('send').onclick=async()=>{
   if(!to)return toast('Alıcı seç.');
   if(!text)return toast('Önce mektubu yaz.');
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  const l={from:people[me],fromSlug:me,to:people[to],toSlug:to,text,ts:nowMs()},meta={from:l.from,fromSlug:me,to:l.to,toSlug:to,ts:l.ts};
+  const l={from:people[me],fromSlug:me,to:people[to],toSlug:to,text,paper:$('padSel').value,font:$('fontSel').value,ts:nowMs()},meta={from:l.from,fromSlug:me,to:l.to,toSlug:to,ts:l.ts};
   try{
-    await update(ref(db),{['inbox/'+to+'/'+id]:meta,['body/'+to+'/'+id]:{fromSlug:me,text},['outbox/'+me+'/'+id]:l});
+    await update(ref(db),{['inbox/'+to+'/'+id]:meta,['body/'+to+'/'+id]:{fromSlug:me,text,paper:l.paper,font:l.font},['outbox/'+me+'/'+id]:l});
     $('text').value='';toast('Mektup '+people[to]+'’e gönderildi.');
   }catch(e){toast('Gönderilemedi: '+(e.code||e.message))}
 };
+const padStyle=()=>{$('text').className='p-'+$('padSel').value+' f-'+$('fontSel').value};$('padSel').onchange=$('fontSel').onchange=padStyle;padStyle();
 $('tabIn').onclick=()=>{tab='in';renderList()};
 $('tabOut').onclick=()=>{tab='out';renderList()};
 const seen=()=>{try{return JSON.parse(localStorage.getItem('seen:'+me)||'[]')}catch(e){return[]}};
@@ -236,8 +262,11 @@ function renderList(){
   });
 }
 function openLetter(id,l,kind){
+  onModalClose=null;
   const p=$('paper');p.innerHTML='';
   const locked=kind==='in'&&!unlocked();
+  const sr=kind==='in'?(bodies[id]||l):l,PK=['krem','kareli','kirmizi','yildiz','mavi'],FK=['caveat','duzgun','susl','rahat'];
+  p.className='paper p-'+(!locked&&PK.includes(sr.paper)?sr.paper:'krem')+' f-'+(!locked&&FK.includes(sr.font)?sr.font:'caveat');
   const m=document.createElement('div');m.className='meta';m.textContent=(kind==='in'?l.from+' → sen':'sen → '+l.to)+' · '+new Date(l.ts).toLocaleString('tr-TR');
   const t=document.createElement('p');
   t.textContent=locked?'Bu mektup mühürlü. '+l.from+' sana bir şey yazmış, ama yeni yıl gelene kadar açılamaz. 1 Ocak’ta tekrar gel.':(kind==='in'?(bodies[id]&&bodies[id].text)||l.text||'Yükleniyor… birkaç saniye sonra tekrar aç.':l.text);
@@ -253,8 +282,56 @@ function openLetter(id,l,kind){
   p.append(m,t,r);$('modal').classList.remove('hidden');
   if(kind==='in'&&!locked){const s=seen();if(!s.includes(id)){s.push(id);try{localStorage.setItem('seen:'+me,JSON.stringify(s))}catch(e){}renderList()}}
 }
-$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.add('hidden')};
-addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.add('hidden')});
+function closeModal(){if(onModalClose){onModalClose();onModalClose=null}$('modal').classList.add('hidden')}
+$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ---- Kardan adam düzenleyici, dilek feneri ---- */
+const mk=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
+const HATS=[['noel','Noel şapkası'],['silindir','Silindir şapka'],['bere','Bere'],['yok','Şapkasız']];
+const SCARFS=[['red','Kırmızı'],['pink','Pembe'],['green','Yeşil'],['blue','Mavi'],['gold','Sarı'],['purple','Mor']];
+function openSnowEditor(){
+  const pp=$('paper');pp.innerHTML='';pp.className='paper p-mavi f-duzgun';
+  const old=snowData[me],cur={...(old||defCfg(Object.keys(people).indexOf(me)))};
+  const upd=()=>{snowData[me]={...cur};buildSnowmen()};
+  onModalClose=()=>{if(old)snowData[me]=old;else delete snowData[me];buildSnowmen()};
+  pp.append(mk('h2','Kardan adamını süsle'));
+  const sel=(label,opts,val,fn)=>{pp.append(mk('label',label));const e=document.createElement('select');opts.forEach(([v,t])=>e.add(new Option(t,v)));e.value=val;e.onchange=()=>fn(e.value);pp.append(e)};
+  sel('Şapka',HATS,cur.hat,v=>{cur.hat=v;upd()});
+  sel('Atkı rengi',SCARFS,cur.scarf,v=>{cur.scarf=v;upd()});
+  const r=mk('div','','row'),ok=mk('button','Kaydet','btn'),no=mk('button','Vazgeç','btn line');
+  ok.type=no.type='button';no.style.color='#17324d';no.style.borderColor='#17324d';
+  ok.onclick=async()=>{try{await update(ref(db),{['snow/'+me]:{hat:cur.hat,scarf:cur.scarf}});onModalClose=null;closeModal();toast('Kardan adamın hazır.')}catch(e){toast('Kaydedilemedi: '+(e.code||e.message))}};
+  no.onclick=closeModal;r.append(ok,no);pp.append(r);$('modal').classList.remove('hidden');
+}
+function openWishWriter(){
+  onModalClose=null;
+  const pp=$('paper');pp.innerHTML='';pp.className='paper p-yildiz f-susl';
+  pp.append(mk('h2','Dilek feneri'),mk('p','Dileğini yaz, fener gökyüzüne yükselsin. Herkes feneri görür ama dilek 1 Ocak’ta okunur.'));
+  const ta=document.createElement('textarea');ta.maxLength=250;ta.className='p-krem f-duzgun';ta.placeholder='Yeni yıl için dileğim…';pp.append(ta);
+  const r=mk('div','','row'),ok=mk('button','Feneri uçur','btn pink'),no=mk('button','Vazgeç','btn line');
+  ok.type=no.type='button';no.style.color='#fff0b8';
+  ok.onclick=async()=>{
+    const text=ta.value.trim();if(!text)return toast('Önce dileğini yaz.');
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    try{await update(ref(db),{['wishes/'+id]:{by:me,name:people[me],ts:nowMs(),c:Math.floor(Math.random()*6)},['wishText/'+id]:{by:me,text}});closeModal();toast('Fener yükseliyor.')}
+    catch(e){toast('Gönderilemedi: '+(e.code||e.message))}
+  };
+  no.onclick=closeModal;r.append(ok,no);pp.append(r);$('modal').classList.remove('hidden');ta.focus();
+}
+function openWish(id){
+  const w=wishes[id];if(!w)return;
+  onModalClose=null;
+  const pp=$('paper');pp.innerHTML='';pp.className='paper p-yildiz f-susl';
+  const lock=!unlocked();
+  pp.append(mk('div',w.name+' · '+new Date(w.ts).toLocaleDateString('tr-TR',{day:'numeric',month:'long'}),'meta'));
+  pp.append(mk('p',lock?w.name+' bir dilek bıraktı. Dilekler 1 Ocak’ta açılacak.':((wishTexts[id]&&wishTexts[id].text)||'Yükleniyor… birkaç saniye sonra tekrar dene.')));
+  const r=mk('div','','row'),c=mk('button','Kapat','btn');c.type='button';c.onclick=closeModal;r.append(c);
+  if(w.by===me){const d=mk('button','Feneri sil','btn line');d.type='button';d.style.color='#fff0b8';
+    d.onclick=async()=>{if(!confirm('Bu fener silinsin mi?'))return;try{await update(ref(db),{['wishes/'+id]:null,['wishText/'+id]:null});closeModal()}catch(e){toast('Silinemedi.')}};r.append(d)}
+  pp.append(r);$('modal').classList.remove('hidden');
+}
+$('snowBtn').onclick=openSnowEditor;$('wishBtn').onclick=openWishWriter;
 
 /* ---- Arkadaş ekle ---- */
 $('addp').onclick=async()=>{
@@ -266,11 +343,22 @@ $('addp').onclick=async()=>{
 $('newp').addEventListener('keydown',e=>{if(e.key==='Enter')$('addp').click()});
 
 /* ---- Geri sayım ---- */
-let wasLocked=true;
+let wasLocked=true,firstTick=true;
 (function tick(){
+  if(!offReady){setTimeout(tick,300);return}
   const d=UNLOCK-nowMs(),c=$('count');
-  if(d<=0){c.textContent='Yeni yılınız kutlu olsun! 🎉';if(wasLocked){wasLocked=false;attachBodies();renderList()}}
-  else{const g=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;c.textContent=`🔒 ${g}g ${h}s ${m}d ${s}sn`}
+  if(d<=0){
+    c.textContent='Yeni yılınız kutlu olsun! 🎉';$('fw').classList.remove('hidden');
+    if(wasLocked){
+      wasLocked=false;const live=!firstTick;
+      setTimeout(()=>{
+        attachBodies();renderList();
+        let done=null;try{done=localStorage.getItem('fw2027')}catch(e){}
+        if(live||!done){fireworks(live?30:18);try{localStorage.setItem('fw2027','1')}catch(e){}}
+      },live?0:2500);
+    }
+  }else{const g=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;c.textContent=`🔒 ${g}g ${h}s ${m}d ${s}sn`}
+  firstTick=false;
   setTimeout(tick,1000);
 })();
 
@@ -291,8 +379,9 @@ function makePine(s){
 const ground=new THREE.Mesh(new THREE.CircleGeometry(60,48),new THREE.MeshStandardMaterial({color:0xdce8f7,roughness:1}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-.2;scene.add(ground);
 for(let i=0;i<46;i++){
-  const a=Math.random()*Math.PI*2,r=9+Math.random()*22,p=makePine(.8+Math.random()*1.1);
-  p.position.set(Math.cos(a)*r,-.2,Math.sin(a)*r-6);scene.add(p);
+  const x=(Math.random()-.5)*64,z=-8-Math.random()*28;
+  if(Math.abs(x)<10&&z>-16)continue; /* ana ağacın önü ve arkası boş kalsın */
+  const p=makePine(.8+Math.random()*1.1);p.position.set(x,-.2,z);scene.add(p);
 }
 const moon=new THREE.Mesh(new THREE.SphereGeometry(2.2,24,24),new THREE.MeshBasicMaterial({color:0xfff3cf,fog:false}));
 moon.position.set(-14,13,-34);scene.add(moon);
@@ -329,7 +418,7 @@ function buildTreeLetters(){
   Object.entries(inbox).sort((a,b)=>a[1].ts-b[1].ts).slice(-36).forEach(([id,l],i)=>{
     const y=1.3+((i*0.83)%4.4),a=i*2.4,rad=Math.max(.3,(6.2-y)*.42)+.45;
     const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:envTex(l.from,!sn.includes(id))}));
-    sp.scale.set(1.5,.88,1);sp.position.set(Math.cos(a)*rad,y,Math.sin(a)*rad);sp.userData={id,l};lg.add(sp);
+    sp.scale.set(1.5,.88,1);sp.position.set(Math.cos(a)*rad,y,Math.sin(a)*rad);sp.userData={kind:'letter',id,l};lg.add(sp);
   });
 }
 function buildGifts(){
@@ -350,15 +439,117 @@ for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*34;pos[i*3+1]=Math.random()*16;
 const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
 scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.1,transparent:true,opacity:.9})));
 
+function nameTex(text){
+  const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');
+  x.fillStyle='rgba(7,21,31,.78)';x.fillRect(0,8,256,48);
+  x.fillStyle='#fff';x.font='700 32px "Bricolage Grotesque",sans-serif';x.textAlign='center';x.textBaseline='middle';
+  x.fillText(String(text).slice(0,14),128,33);
+  return new THREE.CanvasTexture(c);
+}
+function disposeTree(o){o.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.isSprite){n.material.map.dispose();n.material.dispose()}})}
+
+const SCARF={red:0xc8324a,pink:0xff7eb6,green:0x2fb98a,blue:0x4aa3ff,gold:0xffb454,purple:0xb48cff},SCARFK=Object.keys(SCARF),DEFHAT=['noel','bere','silindir'];
+const defCfg=i=>({hat:DEFHAT[Math.max(i,0)%3],scarf:SCARFK[Math.max(i,0)%6]});
+const white=new THREE.MeshStandardMaterial({color:0xf4f8ff,roughness:.9}),dark=new THREE.MeshBasicMaterial({color:0x111111}),carrot=new THREE.MeshStandardMaterial({color:0xff8a3d}),wood=new THREE.MeshStandardMaterial({color:0x5a3a22});
+const snowmen=new THREE.Group();scene.add(snowmen);
+function makeSnowman(slug,cfg){
+  const g=new THREE.Group(),sc=SCARF[cfg.scarf]||SCARF.red,col=new THREE.MeshStandardMaterial({color:sc});
+  g.userData={kind:'snow',slug};
+  [[.55,.5],[.4,1.22],[.3,1.83]].forEach(([r,y])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,14),white);m.position.y=y;g.add(m)});
+  const nose=new THREE.Mesh(new THREE.ConeGeometry(.06,.3,8),carrot);nose.rotation.x=Math.PI/2;nose.position.set(0,1.83,.4);g.add(nose);
+  [-.1,.1].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),dark);e.position.set(x,1.92,.27);g.add(e)});
+  const scf=new THREE.Mesh(new THREE.TorusGeometry(.3,.07,8,16),col);scf.rotation.x=Math.PI/2;scf.position.y=1.55;g.add(scf);
+  [-1,1].forEach(d=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.75,6),wood);a.position.set(d*.55,1.3,0);a.rotation.z=d*1.1;g.add(a)});
+  if(cfg.hat==='noel'){
+    const c=new THREE.Mesh(new THREE.ConeGeometry(.28,.55,12),new THREE.MeshStandardMaterial({color:0xc8324a}));c.position.y=2.36;g.add(c);
+    const b=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.09,12),white);b.position.y=2.11;g.add(b);
+    const pm=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),white);pm.position.y=2.66;g.add(pm);
+  }else if(cfg.hat==='silindir'){
+    const dk=new THREE.MeshStandardMaterial({color:0x222233});
+    const br=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.04,16),dk);br.position.y=2.12;g.add(br);
+    const cr=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.42,16),dk);cr.position.y=2.34;g.add(cr);
+    const bd=new THREE.Mesh(new THREE.CylinderGeometry(.255,.255,.07,16),col);bd.position.y=2.2;g.add(bd);
+  }else if(cfg.hat==='bere'){
+    const bw=new THREE.Mesh(new THREE.SphereGeometry(.31,14,10,0,6.283,0,1.57),col);bw.position.y=2.02;g.add(bw);
+    const pm=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),white);pm.position.y=2.34;g.add(pm);
+  }
+  const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:nameTex(people[slug]||slug)}));
+  lb.scale.set(1.5,.375,1);lb.position.y=3.05;g.add(lb);
+  return g;
+}
+function buildSnowmen(){
+  while(snowmen.children.length){const o=snowmen.children[0];snowmen.remove(o);disposeTree(o)}
+  const ks=Object.keys(people),n=ks.length,hx=hero.position.x;
+  const span=Math.min(wide?14:5.2,n*1.9),step=n>1?span/(n-1):0,sc=n>1?Math.min(.9,step*.8):.9;
+  ks.forEach((k,i)=>{
+    const x=n>1?hx-span/2+i*step:hx,t=(x-hx)/7,g=makeSnowman(k,snowData[k]||defCfg(i));
+    g.position.set(x,-.2,3.6+t*t*1.2);g.scale.setScalar(sc);g.userData.ph=i;snowmen.add(g);
+  });
+}
+
+const lanternG=new THREE.Group();scene.add(lanternG);
+const lanterns={},LCOL=[0xffb454,0xff7eb6,0x5ef2c2,0xffd86b,0xff8a5e,0xb48cff];
+const glowT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const gr=x.createRadialGradient(32,32,2,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const hashId=id=>{let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return h};
+function buildLanterns(){
+  Object.keys(lanterns).forEach(id=>{if(!wishes[id]){lanternG.remove(lanterns[id]);disposeTree(lanterns[id]);delete lanterns[id]}});
+  Object.entries(wishes).forEach(([id,w])=>{
+    if(lanterns[id])return;
+    const h=hashId(id),col=LCOL[(w.c|0)%6],g=new THREE.Group();
+    g.userData={kind:'lantern',id,h};
+    g.add(new THREE.Mesh(new THREE.CylinderGeometry(.32,.24,.55,8),new THREE.MeshBasicMaterial({color:col,fog:false})));
+    const cap=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.05,8),new THREE.MeshBasicMaterial({color:0x5a3a22,fog:false}));cap.position.y=.3;g.add(cap);
+    const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:col,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}));halo.scale.set(2.4,2.4,1);g.add(halo);
+    const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:nameTex(w.name),fog:false}));lb.scale.set(1.1,.28,1);lb.position.y=-.65;g.add(lb);
+    g.userData.e=new THREE.Vector3(((h%1000)/1000-.5)*34+hero.position.x*.3,8+(((h>>10)%1000)/1000)*6,-4-(((h>>20)%1000)/1000)*16);
+    g.userData.s=new THREE.Vector3(hero.position.x,.6,1.5);
+    g.userData.t0=lanternsLoaded?clock.elapsedTime:-99;
+    g.position.copy(g.userData.s);lanternG.add(g);lanterns[id]=g;
+  });
+}
+function onPick(u){
+  if(u.kind==='letter')openLetter(u.id,u.l,'in');
+  else if(u.kind==='lantern')openWish(u.id);
+  else if(u.kind==='snow'){
+    if(!me)return toast('Önce giriş yap.');
+    u.jt=.6;
+    if(u.slug===me)openSnowEditor();
+    else{$('to').value=u.slug;$('text').focus();toast(people[u.slug]+'’e yazıyorsun.')}
+  }
+}
+
+const bursts=[],fwPal=[0xff7eb6,0xffb454,0x5ef2c2,0x6aa8ff,0xffffff,0xb48cff];
+function burst(x,y,z,col){
+  const n=140,pos=new Float32Array(n*3),vel=[];
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),sp=3+Math.random()*3;
+    vel.push(Math.sin(b)*Math.cos(a)*sp,Math.cos(b)*sp,Math.sin(b)*Math.sin(a)*sp);pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pts=new THREE.Points(g,new THREE.PointsMaterial({color:col,size:.28,transparent:true,opacity:1,fog:false,depthWrite:false,blending:THREE.AdditiveBlending}));
+  scene.add(pts);bursts.push({pts,vel,age:0});
+}
+let fwTimer=null;
+function fireworks(sec){
+  clearInterval(fwTimer);
+  const n=$('ny');n.classList.add('hidden');void n.offsetWidth;n.classList.remove('hidden');
+  clearTimeout(fireworks.t);fireworks.t=setTimeout(()=>n.classList.add('hidden'),6200);
+  const end=performance.now()+sec*1000;
+  const launch=()=>{const k=1+(Math.random()*2|0);for(let i=0;i<k;i++)burst((Math.random()-.5)*26+hero.position.x*.5,6+Math.random()*9,-4-Math.random()*8,fwPal[Math.random()*fwPal.length|0])};
+  launch();
+  fwTimer=setInterval(()=>{if(performance.now()>end)clearInterval(fwTimer);else launch()},450);
+}
+$('fw').onclick=()=>fireworks(14);
+
 let drag=false,lx=0,rot=0,px=0,py=0;
 let dx0=0,dy0=0;const ray=new THREE.Raycaster();
 canvas.addEventListener('pointerdown',e=>{drag=true;lx=dx0=e.clientX;dy0=e.clientY;canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointerup',e=>{
   drag=false;
-  if(Math.hypot(e.clientX-dx0,e.clientY-dy0)>6||!lg.children.length)return;
+  if(Math.hypot(e.clientX-dx0,e.clientY-dy0)>6)return;
   ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:-(e.clientY/innerHeight)*2+1},camera);
-  const h=ray.intersectObjects(lg.children)[0];
-  if(h)openLetter(h.object.userData.id,h.object.userData.l,'in');
+  for(const h of ray.intersectObjects([...lg.children,...snowmen.children,...lanternG.children],true)){
+    let o=h.object;while(o&&!o.userData.kind)o=o.parent;
+    if(o){onPick(o.userData);break}
+  }
 });
 canvas.addEventListener('pointermove',e=>{if(drag){rot+=(e.clientX-lx)*.01;lx=e.clientX}px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -366,7 +557,7 @@ let wide=true;
 function resize(){
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
   wide=w>760;hero.position.set(wide?-3.2:0,0,0);hero.scale.setScalar(wide?1:.8);
-  glow.position.set(hero.position.x,3,3);camera.updateProjectionMatrix();
+  glow.position.set(hero.position.x,3,3);camera.updateProjectionMatrix();buildSnowmen();
 }
 addEventListener('resize',resize);resize();
 const clock=new THREE.Clock();
@@ -381,6 +572,22 @@ const clock=new THREE.Clock();
     for(let i=0;i<N;i++){p[i*3+1]-=vel[i]*dt;p[i*3]+=Math.sin(t+i)*dt*.15;
       if(p[i*3+1]<-.2){p[i*3+1]=16;p[i*3]=(Math.random()-.5)*34;p[i*3+2]=(Math.random()-.5)*34}}
     sg.attributes.position.needsUpdate=true}
+  for(let i=bursts.length-1;i>=0;i--){
+    const b=bursts[i];b.age+=dt;const a=b.pts.geometry.attributes.position.array;
+    for(let j=0;j<b.vel.length/3;j++){b.vel[j*3+1]-=4*dt;a[j*3]+=b.vel[j*3]*dt;a[j*3+1]+=b.vel[j*3+1]*dt;a[j*3+2]+=b.vel[j*3+2]*dt}
+    b.pts.geometry.attributes.position.needsUpdate=true;b.pts.material.opacity=Math.max(0,1-b.age/2.2);
+    if(b.age>2.2){scene.remove(b.pts);b.pts.geometry.dispose();b.pts.material.dispose();bursts.splice(i,1)}
+  }
+  snowmen.children.forEach(g=>{
+    const u=g.userData;let y=-.2+Math.max(0,Math.sin(t*2+u.ph))*.05;
+    if(u.jt>0){u.jt-=dt;y+=Math.sin((1-Math.max(u.jt,0)/.6)*Math.PI)*.9}
+    g.position.y=y;g.rotation.z=Math.sin(t*1.5+u.ph)*.03;
+  });
+  Object.values(lanterns).forEach(g=>{
+    const u=g.userData;let k=Math.min(1,Math.max(0,(t-u.t0)/8));k=k*k*(3-2*k);
+    g.position.set(u.s.x+(u.e.x-u.s.x)*k+Math.sin(t*.4+u.h)*.3*k,u.s.y+(u.e.y-u.s.y)*k+Math.sin(t*.8+u.h)*.25*k,u.s.z+(u.e.z-u.s.z)*k);
+    g.children[0].rotation.y=t*.3;
+  });
   renderer.render(scene,camera);requestAnimationFrame(loop);
 })();
 </script>
